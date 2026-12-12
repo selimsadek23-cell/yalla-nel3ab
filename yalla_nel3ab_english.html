@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YALLA NEL3AB | 2D & 3D Games</title>
+<style>
+:root{--bg:#090d18;--panel:#121a2b;--panel2:#18243a;--line:#263653;--txt:#f4f7ff;--muted:#9eacc5;--cyan:#31d7e8;--purple:#9b7bff;--green:#65e6a7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1a2850 0,transparent 35%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:28px 5vw 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:clamp(25px,4vw,38px);letter-spacing:1px}.brand span{color:var(--cyan)}
+.tag{color:var(--muted);font-size:13px;margin-top:7px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--green);font-size:13px;background:#101a2b}
+main{width:min(1180px,92vw);margin:0 auto 60px}
+.hero{padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#172541,#111a2b 65%,#211b43);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.hero h1{font-size:clamp(25px,4vw,40px);margin:0 0 10px}.hero p{color:var(--muted);margin:0;line-height:1.8}
+.hero-icon{font-size:65px;filter:drop-shadow(0 8px 18px #0008)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 18px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);color:var(--txt);background:var(--panel);padding:11px 17px;border-radius:13px;transition:.18s}
+button:hover{transform:translateY(-2px);border-color:var(--cyan)}
+button.active{background:linear-gradient(120deg,#087f91,#4c3b9e);border-color:transparent}
+.search{flex:1;min-width:180px;padding:12px 15px;border:1px solid var(--line);border-radius:13px;background:#10182a;color:white;font:inherit;outline:none}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 14px}.section-title h2{font-size:21px;margin:0}.count{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.game{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:17px;min-height:180px;display:flex;flex-direction:column;gap:10px}
+.game .emoji{font-size:36px}.game h3{margin:0;font-size:18px}.game p{margin:0;color:var(--muted);font-size:13px;line-height:1.7;flex:1}
+.meta{display:flex;gap:7px;flex-wrap:wrap}.meta span{font-size:11px;padding:5px 8px;border-radius:99px;background:#0c1424;color:#aebbd1;border:1px solid #273650}
+.play{width:100%;background:linear-gradient(100deg,#087f91,#5140a4);border:0;font-weight:bold}
+.note{color:var(--muted);font-size:12px;line-height:1.8;margin:22px 3px}
+.overlay{position:fixed;inset:0;background:#030611ed;display:none;z-index:10;padding:3vh 3vw}.overlay.show{display:flex;flex-direction:column}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 12px}.modal-head h2{margin:0;font-size:19px}.modal-actions{display:flex;gap:8px}
+.frame-wrap{flex:1;min-height:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#080d18}
+iframe{width:100%;height:100%;border:0;background:#fff}
+.close{background:#782e48;border:0}.external{background:#26334c}
+footer{text-align:center;color:#64748b;padding:18px;font-size:12px}
+@media(max-width:600px){header{padding-top:20px}.hero{padding:21px}.hero-icon{font-size:48px}.overlay{padding:10px}.modal-head{align-items:flex-start}.modal-head h2{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">YALLA <span>NEL3AB</span></div><div class="tag">Play here — no download needed</div></div>
+ <div class="pill">🎮 2D + 3D GAME EDITION</div>
+</header>
+<main>
+ <section class="hero">
+  <div><h1>Choose a game and start the challenge!</h1><p>A collection of browser games. Choose 2D or 3D, launch a game right here, and enjoy!</p></div>
+  <div class="hero-icon">🕹️</div>
+ </section>
+ <div class="toolbar">
+  <button class="filter active" data-filter="all">All Games</button>
+  <button class="filter" data-filter="2d">🟦 2D Games</button>
+  <button class="filter" data-filter="3d">🌐 3D Games</button>
+  <input id="search" class="search" placeholder="Search for a game...">
+ </div>
+ <div class="section-title"><h2 id="heading">Available Games</h2><span class="count" id="count"></span></div>
+ <section class="grid" id="games"></section>
+ <p class="note">ملاحظة: الgames دي مستضافة من مشروع games مفتوح المصدر اسمه Games Hub، وبتشتغل داخل نافذة بالموقع. محتاج إنترنت أثناء اللعب. بعض الgames ممكن تفتح في تبويب جديد لو المتصفح أو مصدر Game منع العرض داخل النافذة. <a href="https://github.com/sausi-7/games" target="_blank" rel="noopener" style="color:#72dce8">Source & License</a>.</p>
+</main>
+<div class="overlay" id="overlay">
+ <div class="modal-head"><h2 id="gameTitle">Game</h2><div class="modal-actions"><button class="external" id="openExternal">Open in New Tab ↗</button><button class="close" id="close">CLOSE ✕</button></div></div>
+ <div class="frame-wrap"><iframe id="player" title="Yalla Nel3ab game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe></div>
+</div>
+<footer>YALLA NEL3AB © — Play and have fun</footer>
+<script>
+const base='https://sausi-7.github.io/games/games/';
+const games=[
+ {name:'2048',type:'2d',category:'Puzzle',emoji:'🔢',desc:'حرّك الأرقام واجمع المتشابه حتى تصل إلى 2048.',path:'puzzle/2048'},
+ {name:'Doodle Jump',type:'2d',category:'Platformer',emoji:'🐸',desc:'Jump from platform to platform and reach as high as you can.',path:'platformer/doodle-jump'},
+ {name:'Football',type:'2d',category:'Sports',emoji:'⚽',desc:'Score goals in a quick football match.',path:'sports/football'},
+ {name:'Basketball',type:'2d',category:'Sports',emoji:'🏀',desc:'Aim your shot and get the ball into the basket.',path:'sports/basketball'},
+ {name:'Bubble Shooter',type:'2d',category:'Arcade',emoji:'🫧',desc:'Match bubbles of the same color and clear the screen.',path:'casual/bubble-shooter'},
+ {name:'Cut the Rope',type:'2d',category:'Puzzle',emoji:'🍬',desc:'Cut the ropes in the right order to deliver the candy.',path:'puzzle/cut-rope'},
+ {name:'Car Race 3D',type:'3d',category:'Racing',emoji:'🏎️',desc:'Drive your 3D car and avoid the traffic.',path:'racing/car-race'},
+ {name:'Crossy Road 3D',type:'3d',category:'Adventure',emoji:'🐔',desc:'Cross roads and rivers while avoiding obstacles.',path:'arcade/crossy-road'},
+ {name:'Cosmic Cleaner 3D',type:'3d',category:'Space',emoji:'🪐',desc:'حلّق في الSpace واجمع المخلفات الفضائية.',path:'3d/cosmic-cleaner'},
+ {name:'Stack Tower 3D',type:'3d',category:'Skill',emoji:'🧱',desc:'Build a tall tower by placing each block carefully.',path:'3d/stack-tower'}
+];
+const grid=document.getElementById('games'),search=document.getElementById('search');
+let filter='all',current='';
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const shown=games.filter(g=>(filter==='all'||g.type===filter)&&(g.name+' '+g.category+' '+g.desc).toLowerCase().includes(q));
+ document.getElementById('heading').textContent=filter==='all'?'Available Games':filter==='2d'?'2D Games':'3D Games';
+ document.getElementById('count').textContent=shown.length+' games';
+ grid.innerHTML=shown.map(g=>`<article class="game"><div class="emoji">${g.emoji}</div><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span>${g.type.toUpperCase()}</span><span>${g.category}</span></div><button class="play" data-path="${g.path}" data-name="${g.name}">PLAY NOW ▶</button></article>`).join('')||'<p>مفيش games مطابقة للبحث.</p>';
+ grid.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>launch(b.dataset.path,b.dataset.name)));
+}
+function launch(path,name){
+ current=base+path+'/index.html';
+ document.getElementById('gameTitle').textContent=name;
+ document.getElementById('player').src=current;
+ document.getElementById('overlay').classList.add('show');
+ document.body.style.overflow='hidden';
+}
+function closeGame(){document.getElementById('overlay').classList.remove('show');document.getElementById('player').src='about:blank';document.body.style.overflow='';}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()}));
+search.addEventListener('input',render);
+document.getElementById('close').addEventListener('click',closeGame);
+document.getElementById('openExternal').addEventListener('click',()=>{if(current)window.open(current,'_blank','noopener')});
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeGame()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
+render();
+</script>
+</body>
+</html>
